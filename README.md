@@ -24,7 +24,7 @@ Kaynak dosyalar doğrulanarak `data/raw/` altında saklanır. Temizlenen kayıtl
 API varsayılan modeli doğrulama makro-F1 ile seçer. Bu deneyde seçilen model **ELECTRA-small**. Aşağıdaki tüm test skorları aynı 1.600 yorumda üretildi.
 
 | Model | Doğrulama makro-F1 | Test makro-F1 | Test doğruluk | Eğitim (sn) | Tekli CPU (ms) | Toplu CPU (ms/yorum) | Boyut (MB) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | TF-IDF + LR | 0,6946 | 0,6979 | 0,7825 | 29,3 | 1,05 | 0,12 | 2,48 |
 | TF-IDF + Linear SVM | 0,6935 | 0,7068 | 0,7894 | 29,8 | 0,65 | 0,11 | 3,22 |
 | ELECTRA-small | 0,7217 | 0,7583 | 0,8237 | 102,3 | 9,16 | 4,42 | 55,99 |

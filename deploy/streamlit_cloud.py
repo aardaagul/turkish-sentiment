@@ -1,5 +1,7 @@
 # ruff: noqa: E402
+import os
 import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -54,9 +56,24 @@ class OnnxElectra:
         return np.concatenate(probabilities)
 
 
+def cache_root():
+    override = os.environ.get("SENTIMENT_CLOUD_CACHE")
+    if override:
+        return Path(override)
+    local = MODELS / "community-cloud"
+    try:
+        local.mkdir(parents=True, exist_ok=True)
+        probe = local / ".writable"
+        probe.write_text("", encoding="utf-8")
+        probe.unlink()
+        return local
+    except OSError:
+        return Path(tempfile.gettempdir()) / "turkish-sentiment-community-cloud"
+
+
 @st.cache_resource(show_spinner=False)
 def cloud_store():
-    root = MODELS / "community-cloud"
+    root = cache_root()
     assets = read_json(REPORTS / "release_assets.json")["assets"]
     assets["electra_onnx"] = read_json(ASSET)
     groups = ("baselines", "electra_onnx")

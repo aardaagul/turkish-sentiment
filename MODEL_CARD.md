@@ -19,7 +19,7 @@ SentiTurca e-ticaret verisinin 103.920 ham yorumu incelendi. Filtreleme, tekrar 
 ELECTRA-small üç etiket için ince ayarlandı. Lojistik regresyon ve Linear SVM için kelime ve karakter TF-IDF denendi. Tüm model seçimleri doğrulama makro-F1 üzerinden yapıldı. Test kümesi final değerlendirmesinde açıldı.
 
 | Model | Doğrulama makro-F1 | Test makro-F1 | Test doğruluk | Eğitim (sn) | Tekli CPU (ms) | Toplu CPU (ms/yorum) | Boyut (MB) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | TF-IDF + LR | 0,6946 | 0,6979 | 0,7825 | 29,3 | 1,05 | 0,12 | 2,48 |
 | TF-IDF + Linear SVM | 0,6935 | 0,7068 | 0,7894 | 29,8 | 0,65 | 0,11 | 3,22 |
 | ELECTRA-small | 0,7217 | 0,7583 | 0,8237 | 102,3 | 9,16 | 4,42 | 55,99 |
