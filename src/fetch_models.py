@@ -13,16 +13,17 @@ ALLOWED = {
     "electra": {"electra/run.json", "electra/config.json", "electra/model.safetensors", "electra/tokenizer.json",
                 "electra/tokenizer_config.json", "electra/special_tokens_map.json", "electra/vocab.txt",
                 "MODEL_LICENSE.md", "licenses/dbmdz-MIT.txt"},
+    "electra_onnx": {"electra_onnx/model.onnx", "electra_onnx/tokenizer.json", "electra_onnx/run.json",
+                     "MODEL_LICENSE.md", "licenses/dbmdz-MIT.txt"},
 }
 
 
-def fetch(assets, destination, baseline_only):
-    groups = ("baselines",) if baseline_only else ("baselines", "electra")
+def install_assets(assets, destination, groups):
     destination.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=destination, prefix=".release-") as temp:
         stage = Path(temp)
         for group in groups:
-            item = assets["assets"][group]
+            item = assets[group]
             archive = stage / item["filename"]
             print(f"İndiriliyor: {item['filename']}", flush=True)
             urlretrieve(f"{DOWNLOADS}/{item['filename']}", archive)
@@ -44,8 +45,13 @@ def fetch(assets, destination, baseline_only):
             if not target.is_file():
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.move(stage / name, target)
-        selected = assets["baseline_selected"] if baseline_only else assets["selected"]
-        write_json(destination / "selection.json", {"selected": selected})
+
+
+def fetch(assets, destination, baseline_only):
+    groups = ("baselines",) if baseline_only else ("baselines", "electra")
+    install_assets(assets["assets"], destination, groups)
+    selected = assets["baseline_selected"] if baseline_only else assets["selected"]
+    write_json(destination / "selection.json", {"selected": selected})
     print(f"Hazır: {destination} · {selected}")
 
 
