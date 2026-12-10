@@ -1,13 +1,14 @@
 # Türkçe Duygu Analizi
 
-**Türkçe ürün yorumlarını olumlu, nötr veya olumsuz olarak sınıflandır.** Tek bir yorumu analiz et, bir CSV dosyasındaki yorumları topluca işle veya aynı yorum için lojistik regresyon ile ELECTRA-small tahminlerini karşılaştır.
+**Türkçe ürün yorumlarını olumlu, nötr veya olumsuz olarak sınıflandır.** Tek bir yorumu analiz et, bir CSV dosyasındaki yorumları topluca işle veya aynı yorum için TF-IDF + LR, Linear SVM ve ELECTRA-small tahminlerini karşılaştır.
 
 [![CI](https://github.com/aardaagul/turkish-sentiment/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/aardaagul/turkish-sentiment/actions/workflows/ci.yml)
+[![Canlı Demo](https://img.shields.io/badge/Canl%C4%B1%20Demo-Streamlit%20Cloud-FF4B4B?logo=streamlit&logoColor=white)](https://aardaagul-turkish-sentiment.streamlit.app/)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
 
-[Kurulum](#kurulum) · [Deney sonuçları](#deney-sonuçları) · [Model ağırlıkları](https://github.com/aardaagul/turkish-sentiment/releases/tag/v1.0.0) · [Model kartı](MODEL_CARD.md)
+**[Canlı demo](https://aardaagul-turkish-sentiment.streamlit.app/)** · [Kurulum](#kurulum) · [Deney sonuçları](#deney-sonuçları) · [Model ağırlıkları](https://github.com/aardaagul/turkish-sentiment/releases/tag/v1.0.0) · [Model kartı](MODEL_CARD.md)
 
 ![Streamlit demosunda tekil analiz ve aynı yorum için model karşılaştırması](docs/demo.gif)
 
@@ -41,6 +42,10 @@ ELECTRA-small’ın iki klasik modele karşı makro-F1 kazanımı, eşleştirilm
 ![Üç modelin aynı test setindeki karışıklık matrisleri](reports/figures/confusion.png)
 
 [36 yanlış tahminin incelemesi ve olumsuzluk örnekleri](reports/hata_analizi.md)
+
+## Canlı demo
+
+Kurulum yapmadan tarayıcıda denemek için **[aardaagul-turkish-sentiment.streamlit.app](https://aardaagul-turkish-sentiment.streamlit.app/)** adresini aç. Streamlit Community Cloud dağıtımı (`deploy/streamlit_cloud.py`, Python 3.12), `v1.0.0` sürümündeki SHA-256 doğrulamalı ağırlıkları indirerek üç modeli (ONNX Runtime üzerinde **ELECTRA-small**, **TF-IDF + LR**, **TF-IDF + Linear SVM**) ve CSV toplu analiz akışını tek oturumda çalıştırır. İlk açılışta veya ilk analizde model ağırlıkları indirilirken birkaç saniye bekletebilir.
 
 ## Kurulum
 
@@ -127,6 +132,7 @@ Kaynak revizyonu, örneklem boyutu, seed ve eğitim ayarları [config.yaml](conf
 | [notebooks](notebooks/) | EDA, klasik modeller ve Colab BERTurk akışı |
 | [src](src/) | Veri, eğitim, değerlendirme ve çıkarım |
 | [app](app/) | FastAPI ve Streamlit |
+| [deploy](deploy/) | Streamlit Community Cloud giriş noktası ve ONNX dışa aktarım |
 | [reports](reports/) | Deney parmak izleri, grafikler ve incelemeler |
 | [tests](tests/) | Ön işleme, bölme, API ve CSV testleri |
 
@@ -142,7 +148,7 @@ GitHub Actions lint, test ve Docker imaj kontrollerini çalıştırır. Model e�
 
 ## Sınırlamalar
 
-Model ürün yorumlarında değerlendirilmiştir. Sosyal medya, film yorumları, bölgesel dil ve ironi için aynı başarı beklenmemelidir. Üç yıldız çok farklı yorumları bir araya getirebilir. API metni uygulama günlüğüne veya bir veritabanına yazmaz. Demo girdiyi tarayıcı oturumu boyunca tutar ve analiz için yapılandırılan API’ye gönderir. Model puanlarını işe alım, kredi veya hukuki değerlendirmede tek başına kullanma. Sonraki deneyde nötr örnekler insan eliyle yeniden etiketlenebilir ve başka bir metin türü bağımsız kümede ölçülebilir. [Model kartı](MODEL_CARD.md)
+Model ürün yorumlarında değerlendirilmiştir. Sosyal medya, film yorumları, bölgesel dil ve ironi için aynı başarı beklenmemelidir. Üç yıldız çok farklı yorumları bir araya getirebilir. API metni uygulama günlüğüne veya bir veritabanına yazmaz. Demo girdiyi tarayıcı oturumu boyunca tutar; yerel kurulumda analiz için yapılandırılan API’ye gönderir, canlı Community Cloud sürümünde ise çıkarımı doğrudan oturum içinde çalıştırır. Model puanlarını işe alım, kredi veya hukuki değerlendirmede tek başına kullanma. Sonraki deneyde nötr örnekler insan eliyle yeniden etiketlenebilir ve başka bir metin türü bağımsız kümede ölçülebilir. [Model kartı](MODEL_CARD.md)
 
 **Geliştirici** · [Arda Gül](https://github.com/aardaagul)
 
