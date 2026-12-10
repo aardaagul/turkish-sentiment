@@ -1,0 +1,366 @@
+{
+  "selected": "electra",
+  "labels": [
+    "NEGATIVE",
+    "NEUTRAL",
+    "POSITIVE"
+  ],
+  "test_rows": 1600,
+  "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "benchmark": {
+    "cpu_threads": 4,
+    "benchmark_samples": 64,
+    "benchmark_repeats": 3,
+    "actual_samples": 64
+  },
+  "transformer_macro_f1_delta_95_ci": {
+    "electra": {
+      "lr": [
+        0.034492423817594535,
+        0.08720811384960796
+      ],
+      "svm": [
+        0.0255756757629804,
+        0.07883253564335693
+      ]
+    }
+  },
+  "models": {
+    "lr": {
+      "version": "tfidf-lr-v1",
+      "training_seconds": 29.288569199998165,
+      "validation_macro_f1": 0.694561966423767,
+      "parameters": {
+        "analyzer": "char",
+        "C": 2.0
+      },
+      "trials": [
+        {
+          "analyzer": "word",
+          "C": 0.5,
+          "validation_macro_f1": 0.6656166103164408
+        },
+        {
+          "analyzer": "char",
+          "C": 0.5,
+          "validation_macro_f1": 0.6676729924506603
+        },
+        {
+          "analyzer": "word",
+          "C": 2.0,
+          "validation_macro_f1": 0.6782510489608158
+        },
+        {
+          "analyzer": "char",
+          "C": 2.0,
+          "validation_macro_f1": 0.694561966423767
+        },
+        {
+          "analyzer": "word",
+          "C": 8.0,
+          "validation_macro_f1": 0.6744185865573998
+        },
+        {
+          "analyzer": "char",
+          "C": 8.0,
+          "validation_macro_f1": 0.6859738281473576
+        }
+      ],
+      "device": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+      "seed": 42,
+      "weights_sha256": "9f3ac6e53115356854ce44ebf02b02cca9d6fdf902ab2f560fb39c1d9132c3f3",
+      "splits": {
+        "train": "dd21019b2f6c209f77cdb2705d5e034ce54038b9c18b56872df34c52585a5344",
+        "validation": "07d595a6399aac4c6f0971bf9af298dcc3f5092274238f7639b4a5248a66b73b",
+        "test": "6ce5fafc589d7c11859548e9a137f38bf7b62c3443a7edb5c469ed93162abf97"
+      },
+      "accuracy": 0.7825,
+      "macro_f1": 0.6979112820018178,
+      "by_class": {
+        "NEGATIVE": {
+          "precision": 0.7726027397260274,
+          "recall": 0.7401574803149606,
+          "f1-score": 0.7560321715817694,
+          "support": 381.0
+        },
+        "NEUTRAL": {
+          "precision": 0.5842105263157895,
+          "recall": 0.39501779359430605,
+          "f1-score": 0.4713375796178344,
+          "support": 281.0
+        },
+        "POSITIVE": {
+          "precision": 0.8220095693779904,
+          "recall": 0.9157782515991472,
+          "f1-score": 0.8663640948058497,
+          "support": 938.0
+        }
+      },
+      "matrix": [
+        [
+          282,
+          28,
+          71
+        ],
+        [
+          55,
+          111,
+          115
+        ],
+        [
+          28,
+          51,
+          859
+        ]
+      ],
+      "size_mb": 2.483461,
+      "single_ms_per_sample": 1.0537312496126106,
+      "batch_ms_per_sample": 0.12471875015762635
+    },
+    "svm": {
+      "version": "tfidf-svm-v1",
+      "training_seconds": 29.810648099984974,
+      "validation_macro_f1": 0.693483289615421,
+      "parameters": {
+        "analyzer": "char",
+        "C": 0.5
+      },
+      "trials": [
+        {
+          "analyzer": "word",
+          "C": 0.5,
+          "validation_macro_f1": 0.6778262001326717
+        },
+        {
+          "analyzer": "char",
+          "C": 0.5,
+          "validation_macro_f1": 0.6960284318002078
+        },
+        {
+          "analyzer": "word",
+          "C": 2.0,
+          "validation_macro_f1": 0.6691109921580031
+        },
+        {
+          "analyzer": "char",
+          "C": 2.0,
+          "validation_macro_f1": 0.6742939252049638
+        },
+        {
+          "analyzer": "word",
+          "C": 8.0,
+          "validation_macro_f1": 0.6502690157328458
+        },
+        {
+          "analyzer": "char",
+          "C": 8.0,
+          "validation_macro_f1": 0.6603271356104005
+        }
+      ],
+      "device": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+      "seed": 42,
+      "weights_sha256": "3534a58df101291a678ca1b83315f245ca4d78d4b1cf282eec6875a2f7726ec9",
+      "splits": {
+        "train": "dd21019b2f6c209f77cdb2705d5e034ce54038b9c18b56872df34c52585a5344",
+        "validation": "07d595a6399aac4c6f0971bf9af298dcc3f5092274238f7639b4a5248a66b73b",
+        "test": "6ce5fafc589d7c11859548e9a137f38bf7b62c3443a7edb5c469ed93162abf97"
+      },
+      "accuracy": 0.789375,
+      "macro_f1": 0.7067587472177804,
+      "by_class": {
+        "NEGATIVE": {
+          "precision": 0.7680412371134021,
+          "recall": 0.7821522309711286,
+          "f1-score": 0.7750325097529259,
+          "support": 381.0
+        },
+        "NEUTRAL": {
+          "precision": 0.6111111111111112,
+          "recall": 0.3914590747330961,
+          "f1-score": 0.4772234273318872,
+          "support": 281.0
+        },
+        "POSITIVE": {
+          "precision": 0.8284883720930233,
+          "recall": 0.9115138592750534,
+          "f1-score": 0.868020304568528,
+          "support": 938.0
+        }
+      },
+      "matrix": [
+        [
+          298,
+          20,
+          63
+        ],
+        [
+          57,
+          110,
+          114
+        ],
+        [
+          33,
+          50,
+          855
+        ]
+      ],
+      "size_mb": 3.218323,
+      "single_ms_per_sample": 0.6549750000885979,
+      "batch_ms_per_sample": 0.11455468757048948
+    },
+    "electra": {
+      "version": "electra-v1",
+      "training_seconds": 102.28023289999692,
+      "validation_macro_f1": 0.7217191579746256,
+      "parameters": {
+        "max_length": 128,
+        "cpu_threads": 8,
+        "epochs": 3,
+        "batch_size": 16,
+        "weight_decay": 0.01,
+        "warmup_ratio": 0.1,
+        "id": "dbmdz/electra-small-turkish-cased-discriminator",
+        "revision": "6e0249165ebce3a4c15aae466387cb2127a7f076",
+        "sha256": "ef99984ce776777400302ef16a8b523d10e90163d3a8c6106cb4c3842e4186ca",
+        "learning_rate": 5e-05
+      },
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "dtype": "bf16 mixed",
+      "torch": "2.6.0+cu124",
+      "seed": 42,
+      "epochs": [
+        {
+          "eval_loss": 0.5615608096122742,
+          "eval_macro_f1": 0.6536633250320955,
+          "eval_runtime": 0.6508,
+          "eval_samples_per_second": 2458.497,
+          "eval_steps_per_second": 76.828,
+          "epoch": 1.0,
+          "step": 800
+        },
+        {
+          "eval_loss": 0.5266830921173096,
+          "eval_macro_f1": 0.7027040584834472,
+          "eval_runtime": 0.7424,
+          "eval_samples_per_second": 2155.078,
+          "eval_steps_per_second": 67.346,
+          "epoch": 2.0,
+          "step": 1600
+        },
+        {
+          "eval_loss": 0.5380054712295532,
+          "eval_macro_f1": 0.7217191579746256,
+          "eval_runtime": 0.6584,
+          "eval_samples_per_second": 2430.275,
+          "eval_steps_per_second": 75.946,
+          "epoch": 3.0,
+          "step": 2400
+        }
+      ],
+      "weights_sha256": "bf2da5f3fe3bb2f679f06102124fc7ced8157600bd0627b606c7d442fa1206be",
+      "splits": {
+        "train": "dd21019b2f6c209f77cdb2705d5e034ce54038b9c18b56872df34c52585a5344",
+        "validation": "07d595a6399aac4c6f0971bf9af298dcc3f5092274238f7639b4a5248a66b73b",
+        "test": "6ce5fafc589d7c11859548e9a137f38bf7b62c3443a7edb5c469ed93162abf97"
+      },
+      "accuracy": 0.82375,
+      "macro_f1": 0.7583377176873111,
+      "by_class": {
+        "NEGATIVE": {
+          "precision": 0.8213333333333334,
+          "recall": 0.8083989501312336,
+          "f1-score": 0.8148148148148148,
+          "support": 381.0
+        },
+        "NEUTRAL": {
+          "precision": 0.5912698412698413,
+          "recall": 0.5302491103202847,
+          "f1-score": 0.5590994371482176,
+          "support": 281.0
+        },
+        "POSITIVE": {
+          "precision": 0.8848920863309353,
+          "recall": 0.917910447761194,
+          "f1-score": 0.9010989010989011,
+          "support": 938.0
+        }
+      },
+      "matrix": [
+        [
+          308,
+          40,
+          33
+        ],
+        [
+          53,
+          149,
+          79
+        ],
+        [
+          14,
+          63,
+          861
+        ]
+      ],
+      "size_mb": 55.988891,
+      "single_ms_per_sample": 9.15921875002823,
+      "batch_ms_per_sample": 4.418065625031886
+    }
+  },
+  "probes": [
+    {
+      "text": "Kötü değil.",
+      "expected": "POSITIVE",
+      "predictions": {
+        "lr": "NEGATIVE",
+        "svm": "NEUTRAL",
+        "electra": "NEUTRAL"
+      }
+    },
+    {
+      "text": "Güzel değil.",
+      "expected": "NEGATIVE",
+      "predictions": {
+        "lr": "NEUTRAL",
+        "svm": "NEUTRAL",
+        "electra": "NEGATIVE"
+      }
+    },
+    {
+      "text": "Harika, kutu bile ezik geldi.",
+      "expected": "NEGATIVE",
+      "predictions": {
+        "lr": "POSITIVE",
+        "svm": "POSITIVE",
+        "electra": "NEUTRAL"
+      }
+    },
+    {
+      "text": "Güzel ama bu fiyata değmez.",
+      "expected": "NEGATIVE",
+      "predictions": {
+        "lr": "NEUTRAL",
+        "svm": "NEUTRAL",
+        "electra": "NEUTRAL"
+      }
+    },
+    {
+      "text": "Ürün bugün teslim edildi.",
+      "expected": "NEUTRAL",
+      "predictions": {
+        "lr": "NEGATIVE",
+        "svm": "NEGATIVE",
+        "electra": "NEGATIVE"
+      }
+    },
+    {
+      "text": "Kolay kuruldu, çok memnunum!",
+      "expected": "POSITIVE",
+      "predictions": {
+        "lr": "POSITIVE",
+        "svm": "POSITIVE",
+        "electra": "POSITIVE"
+      }
+    }
+  ]
+}

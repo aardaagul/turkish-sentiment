@@ -1,0 +1,48 @@
+{
+  "raw_rows": 103920,
+  "empty": 4,
+  "short": 245,
+  "over_limit": 85,
+  "filtered_total": 334,
+  "conflicting_groups": 180,
+  "conflicting_rows": 605,
+  "duplicate_rows_removed": 1781,
+  "usable_rows": 101200,
+  "distributions_before": {
+    "POSITIVE": 61521,
+    "NEGATIVE": 24345,
+    "NEUTRAL": 18054
+  },
+  "distributions_usable": {
+    "POSITIVE": 59373,
+    "NEGATIVE": 24065,
+    "NEUTRAL": 17762
+  },
+  "splits": {
+    "train": {
+      "POSITIVE": 7510,
+      "NEGATIVE": 3044,
+      "NEUTRAL": 2246
+    },
+    "validation": {
+      "POSITIVE": 939,
+      "NEGATIVE": 380,
+      "NEUTRAL": 281
+    },
+    "test": {
+      "POSITIVE": 938,
+      "NEGATIVE": 381,
+      "NEUTRAL": 281
+    }
+  },
+  "source_sha256": {
+    "train.jsonl": "25642c0fa1c8eb73af0b79e80b43e79f3d936e54440889acd4a83e68ac31e464",
+    "valid.jsonl": "66bbb50aa0aca5d0d765b7bf796c8ac65650ac463ae311b98f85d7299358008e",
+    "test.jsonl": "7b4a430ba9703900b24bc7baaad3bcaa38ae173b58c27f1bd6140b089fa569b3"
+  },
+  "split_sha256": {
+    "train": "dd21019b2f6c209f77cdb2705d5e034ce54038b9c18b56872df34c52585a5344",
+    "validation": "07d595a6399aac4c6f0971bf9af298dcc3f5092274238f7639b4a5248a66b73b",
+    "test": "6ce5fafc589d7c11859548e9a137f38bf7b62c3443a7edb5c469ed93162abf97"
+  }
+}

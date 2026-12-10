@@ -1,5 +1,6 @@
 /.venv/
 /.tools/
+/.playwright-mcp/
 /data/
 /models/
 /reports/local/

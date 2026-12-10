@@ -1,0 +1,16 @@
+{
+  "selected": "electra",
+  "baseline_selected": "lr",
+  "assets": {
+    "baselines": {
+      "filename": "turkish-sentiment-baselines-v1.0.0.zip",
+      "bytes": 5695649,
+      "sha256": "f138ce2394ca763b394f29666c261a1f3f19f204ea83320ab68789675dfdce2c"
+    },
+    "electra": {
+      "filename": "turkish-sentiment-electra-v1.0.0.zip",
+      "bytes": 51661505,
+      "sha256": "1d1df651cd48079d7222e8e5ea2b0c7a48360a2619a1ddef5d79cdb431554526"
+    }
+  }
+}
