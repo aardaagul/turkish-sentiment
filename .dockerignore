@@ -1,0 +1,12 @@
+*
+!requirements.txt
+!requirements-transformer.txt
+!src
+!src/**
+!app
+!app/**
+!configs
+!configs/**
+!.streamlit
+!.streamlit/**
+**/__pycache__
