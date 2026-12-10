@@ -1,0 +1,51 @@
+seed: 42
+dataset:
+  id: turkish-nlp-suite/SentiTurca
+  revision: 1c60b26c0a2ec776b7fd7f9deba7f9f84cd296b8
+  subset: e-commerce
+  files: [train.jsonl, valid.jsonl, test.jsonl]
+  sha256:
+    train.jsonl: 25642c0fa1c8eb73af0b79e80b43e79f3d936e54440889acd4a83e68ac31e464
+    valid.jsonl: 66bbb50aa0aca5d0d765b7bf796c8ac65650ac463ae311b98f85d7299358008e
+    test.jsonl: 7b4a430ba9703900b24bc7baaad3bcaa38ae173b58c27f1bd6140b089fa569b3
+  sample_size: 16000
+  min_chars: 8
+  max_chars: 1000
+  star_labels:
+    1: NEGATIVE
+    2: NEGATIVE
+    3: NEUTRAL
+    4: POSITIVE
+    5: POSITIVE
+split:
+  validation: 0.10
+  test: 0.10
+baseline:
+  c_values: [0.5, 2.0, 8.0]
+  word_ngram: [1, 2]
+  char_ngram: [3, 5]
+  min_df: 2
+  max_features: 80000
+  calibration_folds: 3
+transformer:
+  profiles:
+    electra:
+      id: dbmdz/electra-small-turkish-cased-discriminator
+      revision: 6e0249165ebce3a4c15aae466387cb2127a7f076
+      sha256: ef99984ce776777400302ef16a8b523d10e90163d3a8c6106cb4c3842e4186ca
+      learning_rate: 0.00005
+    berturk:
+      id: dbmdz/bert-base-turkish-cased
+      revision: b6e1de16c983e0f2c70664591ea3f22810072608
+      sha256: 18e29c6c61a046ab18fa48aeec3dce1285b09c5648d9ba68da1474940b9a9fcd
+      learning_rate: 0.00002
+  max_length: 128
+  cpu_threads: 8
+  epochs: 3
+  batch_size: 16
+  weight_decay: 0.01
+  warmup_ratio: 0.10
+evaluation:
+  cpu_threads: 4
+  benchmark_samples: 64
+  benchmark_repeats: 3

@@ -1,0 +1,7 @@
+-r requirements.txt
+matplotlib==3.10.7
+pytest==8.4.2
+ruff==0.14.7
+nbformat==5.10.4
+nbclient==0.10.2
+ipykernel==7.1.0
