@@ -150,6 +150,6 @@ GitHub Actions lint, test ve Docker imaj kontrollerini çalıştırır. Model e�
 
 Model ürün yorumlarında değerlendirilmiştir. Sosyal medya, film yorumları, bölgesel dil ve ironi için aynı başarı beklenmemelidir. Üç yıldız çok farklı yorumları bir araya getirebilir. API metni uygulama günlüğüne veya bir veritabanına yazmaz. Demo girdiyi tarayıcı oturumu boyunca tutar; yerel kurulumda analiz için yapılandırılan API’ye gönderir, canlı Community Cloud sürümünde ise çıkarımı doğrudan oturum içinde çalıştırır. Model puanlarını işe alım, kredi veya hukuki değerlendirmede tek başına kullanma. Sonraki deneyde nötr örnekler insan eliyle yeniden etiketlenebilir ve başka bir metin türü bağımsız kümede ölçülebilir. [Model kartı](MODEL_CARD.md)
 
-**Geliştirici** · [Arda Gül](https://github.com/aardaagul)
+**Geliştirici** · [Muhammed Arda Gül](https://github.com/aardaagul)
 
 **Lisans** · Kod MIT. Veri ve model paketlerinin koşulları ayrı belgelenir. [Kod lisansı](LICENSE) · [Model ve veri kaynakları](MODEL_LICENSE.md)
